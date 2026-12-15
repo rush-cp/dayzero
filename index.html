@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090d">
+<title>DayZero — Your Life, Organized</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#09090d;--panel:#111119;--panel2:#191923;--purple:#9870ff;--muted:#858397;--border:#292638;--white:#f5f3ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
+button,input{font:inherit}
+.app{display:flex;min-height:100vh}
+.sidebar{width:235px;background:#0d0d13;border-right:1px solid var(--border);padding:28px 17px;position:fixed;inset:0 auto 0 0;z-index:5}
+.logo{font-size:27px;font-weight:800;letter-spacing:-1.5px}.logo span{color:var(--purple)}
+.tagline{color:var(--muted);font-size:10px;margin-top:5px;letter-spacing:2px}
+.nav-label{font-size:10px;color:#66647a;margin:35px 10px 12px;letter-spacing:1.5px}
+.nav button{display:flex;align-items:center;gap:13px;width:100%;padding:12px;border:0;background:none;color:#a5a2b7;border-radius:9px;text-align:left;cursor:pointer;margin-bottom:5px;font-size:13px}
+.nav button:hover,.nav button.active{background:#211a35;color:#c5aaff}
+.sidebar-bottom{position:absolute;bottom:25px;left:18px;right:18px;border-top:1px solid var(--border);padding-top:18px;font-size:12px;color:var(--muted)}
+.main{margin-left:235px;width:calc(100% - 235px);padding:35px 5%}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+h1{font-size:27px;letter-spacing:-1px}h2{font-size:16px;margin-bottom:17px}
+.date{font-size:12px;color:var(--muted);margin-top:7px}
+.profile{background:var(--panel2);padding:10px 14px;border-radius:30px;font-size:12px}
+.welcome{background:linear-gradient(115deg,#211737,#151326 65%,#101019);border:1px solid #382b54;border-radius:17px;padding:27px;margin-bottom:24px}
+.welcome h2{font-size:23px;margin-bottom:9px}.welcome p{font-size:12px;color:#b4a9ce}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:23px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:19px;min-width:0}
+.card small{font-size:11px;color:var(--muted)}
+.number{font-size:25px;font-weight:700;margin:13px 0 5px}
+.content-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:17px}
+.task-input{display:flex;gap:8px;margin-bottom:15px}
+input{min-width:0;flex:1;background:#191923;border:1px solid var(--border);border-radius:8px;padding:12px;color:white;outline:none;font-size:12px}
+input:focus{border-color:var(--purple)}
+.add{background:var(--purple);color:white;border:0;border-radius:8px;padding:0 16px;cursor:pointer}
+.task{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--border);font-size:12px}
+.task input{flex:none;width:15px;accent-color:var(--purple)}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.delete{margin-left:auto;background:none;border:0;color:#888;cursor:pointer;font-size:17px}
+.progress{height:7px;background:#292635;border-radius:20px;margin-top:14px;overflow:hidden}
+.progress div{height:100%;background:var(--purple);border-radius:20px;width:0%;transition:.3s}
+.habit{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--border);font-size:12px}
+.habit button{border:1px solid var(--border);background:#191923;color:#aaa;padding:6px 10px;border-radius:6px;cursor:pointer}
+.habit button.done{background:#332454;color:#c5aaff}
+.section{display:none}.section.active{display:block}
+.subtitle{font-size:12px;color:var(--muted);margin-top:8px}
+.empty{color:var(--muted);font-size:12px;padding:15px 0}
+.money{font-size:24px;font-weight:700;margin:12px 0}
+.simple-list{display:flex;flex-direction:column;gap:12px}
+.simple-list input{width:100%;flex:auto}
+.note-area{width:100%;min-height:160px;resize:vertical;background:#191923;border:1px solid var(--border);border-radius:9px;padding:15px;color:white;outline:none}
+@media(max-width:850px){
+.sidebar{width:67px;padding:22px 8px}.logo{font-size:17px;text-align:center}.tagline,.nav-label,.nav button span,.sidebar-bottom{display:none}
+.nav{margin-top:35px}.nav button{justify-content:center;font-size:17px;padding:13px 4px}
+.main{margin-left:67px;width:calc(100% - 67px);padding:25px 15px}
+.grid{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}
+}
+@media(max-width:430px){.main{padding:20px 11px}h1{font-size:22px}.welcome{padding:20px}.number{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="logo">DAY<span>ZERO</span></div>
+ <div class="tagline">YOUR LIFE. YOUR SYSTEM.</div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+  <button data-page="tasks">☷ <span>Tasks</span></button>
+  <button data-page="habits">◷ <span>Habits</span></button>
+  <button data-page="finance">▤ <span>Finance</span></button>
+  <button data-page="notes">▧ <span>Notes</span></button>
+  <button data-page="goals">◎ <span>Goals</span></button>
+ </nav>
+ <div class="nav-label">PERSONAL</div>
+ <nav class="nav">
+  <button data-page="settings">⚙ <span>Settings</span></button>
+ </nav>
+ <div class="sidebar-bottom">DAYZERO v1.0<br><br>Designed for your everyday.</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+ <div><h1 id="pageTitle">Dashboard</h1><div class="date" id="today"></div></div>
+ <div class="profile">MY WORKSPACE</div>
+</header>
+
+<section class="section active" id="dashboard">
+ <div class="welcome">
+  <h2>Your day. Your rules.</h2>
+  <p>Small steps today. A better tomorrow.</p>
+ </div>
+ <div class="grid">
+  <div class="card"><small>TOTAL TASKS</small><div class="number" id="total">0</div><small>All your tasks</small></div>
+  <div class="card"><small>COMPLETED</small><div class="number accent" id="completed">0</div><small>Tasks finished</small></div>
+  <div class="card"><small>REMAINING</small><div class="number" id="remaining">0</div><small>Tasks to complete</small></div>
+  <div class="card"><small>DAILY PROGRESS</small><div class="number accent" id="percentage">0%</div><small>Completion rate</small></div>
+ </div>
+ <div class="content-grid">
+  <div class="card">
+   <h2>Today's Tasks</h2>
+   <div class="task-input"><input id="taskInput" placeholder="Add a new task..."><button class="add" onclick="addTask()">Add +</button></div>
+   <div id="taskList"></div>
+   <div class="progress"><div id="progressBar"></div></div>
+  </div>
+  <div class="card">
+   <h2>Daily Habits</h2>
+   <div id="habitList"></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="tasks">
+ <div class="card"><h2>Task Manager</h2>
+ <div class="task-input"><input id="taskInput2" placeholder="What needs to be done?"><button class="add" onclick="addTask2()">Add +</button></div>
+ <div id="taskList2"></div></div>
+</section>
+
+<section class="section" id="habits">
+ <div class="card"><h2>Build Better Habits</h2><p class="subtitle">Track the small things that matter.</p><br>
+ <div id="habitList2"></div></div>
+</section>
+
+<section class="section" id="finance">
+ <div class="grid">
+  <div class="card"><small>TOTAL INCOME</small><div class="money accent" id="income">₹0</div></div>
+  <div class="card"><small>TOTAL EXPENSE</small><div class="money" id="expense">₹0</div></div>
+  <div class="card"><small>BALANCE</small><div class="money" id="balance">₹0</div></div>
+ </div>
+ <div class="card"><h2>Add Transaction</h2>
+ <div class="simple-list">
+ <input id="amount" type="number" placeholder="Amount in ₹">
+ <select id="type" style="padding:12px;background:#191923;color:white;border:1px solid var(--border);border-radius:8px"><option value="income">Income</option><option value="expense">Expense</option></select>
+ <input id="description" placeholder="Description">
+ <button class="add" style="padding:12px" onclick="addTransaction()">Save Transaction</button>
+ </div><br><div id="transactions"></div></div>
+</section>
+
+<section class="section" id="notes">
+ <div class="card"><h2>Personal Notes</h2><p class="subtitle">Your thoughts, saved in one place.</p><br>
+ <textarea id="notesArea" class="note-area" placeholder="Write something..."></textarea>
+ <p class="subtitle" id="noteStatus">Your notes are saved automatically on this device.</p></div>
+</section>
+
+<section class="section" id="goals">
+ <div class="card"><h2>Your Goals</h2>
+ <div class="task-input"><input id="goalInput" placeholder="Write a goal..."><button class="add" onclick="addGoal()">Add +</button></div>
+ <div id="goalList"></div></div>
+</section>
+
+<section class="section" id="settings">
+ <div class="card"><h2>Settings</h2><p class="subtitle">Your DayZero workspace.</p><br>
+ <p style="font-size:13px;line-height:2">Version: 1.0<br>Theme: Dark Purple<br>Storage: Browser Local Storage<br>Account: Local Workspace</p>
+ <br><button class="add" style="padding:12px" onclick="resetApp()">Reset all app data</button>
+ </div>
+</section>
+</main>
+</div>
+
+<script>
+const get=(key,def)=>JSON.parse(localStorage.getItem(key)||JSON.stringify(def));
+const save=(key,val)=>localStorage.setItem(key,JSON.stringify(val));
+
+let tasks=get('dz_tasks',[]);
+let habits=get('dz_habits',[{name:'Drink enough water',done:false},{name:'Read something',done:false},{name:'Exercise',done:false},{name:'Plan tomorrow',done:false}]);
+let transactions=get('dz_transactions',[]);
+let goals=get('dz_goals',[]);
+
+const today=new Date();
+document.getElementById('today').textContent=today.toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+function renderTasks(){
+ const html=tasks.map((t,i)=>`<div class="task ${t.done?'done':''}">
+ <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})">
+ <span>${escapeHTML(t.name)}</span>
+ <button class="delete" onclick="deleteTask(${i})">×</button></div>`).join('')||'<div class="empty">No tasks yet. Add your first task.</div>';
+ document.getElementById('taskList').innerHTML=html;
+ document.getElementById('taskList2').innerHTML=html;
+ let done=tasks.filter(t=>t.done).length;
+ let pct=tasks.length?Math.round(done/tasks.length*100):0;
+ document.getElementById('total').textContent=tasks.length;
+ document.getElementById('completed').textContent=done;
+ document.getElementById('remaining').textContent=tasks.length-done;
+ document.getElementById('percentage').textContent=pct+'%';
+ document.getElementById('progressBar').style.width=pct+'%';
+ save('dz_tasks',tasks);
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function addTaskFrom(id){
+ let input=document.getElementById(id),name=input.value.trim();
+ if(!name)return;
+ tasks.push({name,done:false});input.value='';renderTasks();
+}
+function addTask(){addTaskFrom('taskInput')}
+function addTask2(){addTaskFrom('taskInput2')}
+function toggleTask(i){tasks[i].done=!tasks[i].done;renderTasks()}
+function deleteTask(i){tasks.splice(i,1);renderTasks()}
+
+function renderHabits(){
+ let html=habits.map((h,i)=>`<div class="habit"><span>${escapeHTML(h.name)}</span><button class="${h.done?'done':''}" onclick="toggleHabit(${i})">${h.done?'Done ✓':'Mark done'}</button></div>`).join('');
+ document.getElementById('habitList').innerHTML=html;
+ document.getElementById('habitList2').innerHTML=html;
+ save('dz_habits',habits);
+}
+function toggleHabit(i){habits[i].done=!habits[i].done;renderHabits()}
+
+function addTransaction(){
+ let amount=Number(document.getElementById('amount').value);
+ let description=document.getElementById('description').value.trim();
+ if(!amount||amount<=0||!description)return alert('Enter a valid amount and description.');
+ transactions.push({amount,description,type:document.getElementById('type').value});
+ document.getElementById('amount').value='';
+ document.getElementById('description').value='';
+ renderFinance();
+}
+function renderFinance(){
+ let income=transactions.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+ let expense=transactions.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+ document.getElementById('income').textContent='₹'+income.toLocaleString('en-IN');
+ document.getElementById('expense').textContent='₹'+expense.toLocaleString('en-IN');
+ document.getElementById('balance').textContent='₹'+(income-expense).toLocaleString('en-IN');
+ document.getElementById('transactions').innerHTML=transactions.map((t,i)=>`<div class="task"><span>${escapeHTML(t.description)}</span><span style="margin-left:auto">${t.type==='income'?'+':'-'}₹${t.amount}</span><button class="delete" onclick="transactions.splice(${i},1);renderFinance()">×</button></div>`).join('')||'<div class="empty">No transactions yet.</div>';
+ save('dz_transactions',transactions);
+}
+function addGoal(){
+ let input=document.getElementById('goalInput'),name=input.value.trim();
+ if(!name)return;
+ goals.push({name,done:false});input.value='';renderGoals();
+}
+function renderGoals(){
+ document.getElementById('goalList').innerHTML=goals.map((g,i)=>`<div class="task ${g.done?'done':''}"><input type="checkbox" ${g.done?'checked':''} onchange="goals[${i}].done=!goals[${i}].done;renderGoals()"><span>${escapeHTML(g.name)}</span><button class="delete" onclick="goals.splice(${i},1);renderGoals()">×</button></div>`).join('')||'<div class="empty">No goals added yet.</div>';
+ save('dz_goals',goals);
+}
+
+document.getElementById('notesArea').value=localStorage.getItem('dz_notes')||'';
+document.getElementById('notesArea').addEventListener('input',e=>{
+ localStorage.setItem('dz_notes',e.target.value);
+ document.getElementById('noteStatus').textContent='Saved automatically ✓';
+});
+
+document.querySelectorAll('.nav button').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(btn.dataset.page).classList.add('active');
+  document.getElementById('pageTitle').textContent=btn.querySelector('span').textContent;
+ });
+});
+
+function resetApp(){
+ if(confirm('Delete all DayZero data on this device?')){
+  ['dz_tasks','dz_habits','dz_transactions','dz_goals','dz_notes'].forEach(k=>localStorage.removeItem(k));
+  location.reload();
+ }
+}
+renderTasks();renderHabits();renderFinance();renderGoals();
+</script>
+</body>
+</html>
