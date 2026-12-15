@@ -5,67 +5,176 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#09090d">
-<title>DayZero — Your Life, Organized</title>
+<title>DayZero — Your Life, Your System</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-:root{--bg:#09090d;--panel:#111119;--panel2:#191923;--purple:#9870ff;--muted:#858397;--border:#292638;--white:#f5f3ff}
+
+:root{
+--bg:#09090d;
+--panel:#111119;
+--panel2:#191923;
+--purple:#9870ff;
+--muted:#858397;
+--border:#292638;
+--white:#f5f3ff;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
-button,input{font:inherit}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+/* AUTH */
+#authScreen{
+min-height:100vh;display:flex;align-items:center;
+justify-content:center;padding:20px;
+background:radial-gradient(ellipse at top,#211735 0%,#09090d 65%);
+}
+.auth-card{
+width:100%;max-width:410px;padding:32px;
+background:var(--panel);border:1px solid var(--border);
+border-radius:18px;
+}
+.logo{font-size:30px;font-weight:800;letter-spacing:-1.5px}
+.logo span{color:var(--purple)}
+.auth-sub{font-size:12px;color:var(--muted);margin:9px 0 28px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:22px}
+.auth-tabs button{
+flex:1;padding:12px;border:0;border-radius:8px;
+background:var(--panel2);color:#aaa;
+}
+.auth-tabs button.active{background:#30234b;color:#d3baff}
+.auth-card input{
+width:100%;padding:13px;margin-bottom:12px;
+background:var(--panel2);border:1px solid var(--border);
+border-radius:8px;color:white;outline:none;
+}
+.auth-card input:focus{border-color:var(--purple)}
+.primary{
+width:100%;padding:14px;background:var(--purple);
+color:white;border:0;border-radius:8px;font-weight:700;
+}
+.auth-message{font-size:12px;margin-top:15px;line-height:1.6}
+.auth-message.error{color:#ff7777}
+.auth-message.success{color:#9ce5ae}
+
+/* APP */
 .app{display:flex;min-height:100vh}
-.sidebar{width:235px;background:#0d0d13;border-right:1px solid var(--border);padding:28px 17px;position:fixed;inset:0 auto 0 0;z-index:5}
-.logo{font-size:27px;font-weight:800;letter-spacing:-1.5px}.logo span{color:var(--purple)}
-.tagline{color:var(--muted);font-size:10px;margin-top:5px;letter-spacing:2px}
+.sidebar{
+width:235px;background:#0d0d13;
+border-right:1px solid var(--border);
+padding:28px 17px;position:fixed;inset:0 auto 0 0;
+z-index:5;
+}
+.sidebar .logo{font-size:25px}
+.tagline{color:var(--muted);font-size:9px;margin-top:5px;letter-spacing:2px}
 .nav-label{font-size:10px;color:#66647a;margin:35px 10px 12px;letter-spacing:1.5px}
-.nav button{display:flex;align-items:center;gap:13px;width:100%;padding:12px;border:0;background:none;color:#a5a2b7;border-radius:9px;text-align:left;cursor:pointer;margin-bottom:5px;font-size:13px}
+.nav button{
+display:flex;align-items:center;gap:13px;width:100%;
+padding:12px;border:0;background:none;color:#a5a2b7;
+border-radius:9px;text-align:left;margin-bottom:5px;font-size:13px;
+}
 .nav button:hover,.nav button.active{background:#211a35;color:#c5aaff}
-.sidebar-bottom{position:absolute;bottom:25px;left:18px;right:18px;border-top:1px solid var(--border);padding-top:18px;font-size:12px;color:var(--muted)}
+.sidebar-bottom{
+position:absolute;bottom:25px;left:18px;right:18px;
+border-top:1px solid var(--border);padding-top:18px;
+font-size:11px;color:var(--muted);
+}
 .main{margin-left:235px;width:calc(100% - 235px);padding:35px 5%}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
-h1{font-size:27px;letter-spacing:-1px}h2{font-size:16px;margin-bottom:17px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:10px}
+h1{font-size:27px;letter-spacing:-1px}
+h2{font-size:16px;margin-bottom:17px}
 .date{font-size:12px;color:var(--muted);margin-top:7px}
-.profile{background:var(--panel2);padding:10px 14px;border-radius:30px;font-size:12px}
-.welcome{background:linear-gradient(115deg,#211737,#151326 65%,#101019);border:1px solid #382b54;border-radius:17px;padding:27px;margin-bottom:24px}
-.welcome h2{font-size:23px;margin-bottom:9px}.welcome p{font-size:12px;color:#b4a9ce}
+.profile{display:flex;align-items:center;gap:10px;background:var(--panel2);padding:10px 13px;border-radius:30px;font-size:11px}
+.logout{background:none;border:0;color:#aaa;font-size:12px}
+.welcome{
+background:linear-gradient(115deg,#211737,#151326 65%,#101019);
+border:1px solid #382b54;border-radius:17px;padding:27px;margin-bottom:24px;
+}
+.welcome h2{font-size:23px;margin-bottom:9px}
+.welcome p{font-size:12px;color:#b4a9ce}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:23px}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:19px;min-width:0}
 .card small{font-size:11px;color:var(--muted)}
 .number{font-size:25px;font-weight:700;margin:13px 0 5px}
+.accent{color:var(--purple)}
 .content-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:17px}
 .task-input{display:flex;gap:8px;margin-bottom:15px}
-input{min-width:0;flex:1;background:#191923;border:1px solid var(--border);border-radius:8px;padding:12px;color:white;outline:none;font-size:12px}
-input:focus{border-color:var(--purple)}
-.add{background:var(--purple);color:white;border:0;border-radius:8px;padding:0 16px;cursor:pointer}
+.field{
+min-width:0;flex:1;background:var(--panel2);
+border:1px solid var(--border);border-radius:8px;
+padding:12px;color:white;outline:none;font-size:12px;
+}
+.field:focus{border-color:var(--purple)}
+.add{background:var(--purple);color:white;border:0;border-radius:8px;padding:0 16px}
 .task{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--border);font-size:12px}
-.task input{flex:none;width:15px;accent-color:var(--purple)}
+.task input{width:15px;flex:none;accent-color:var(--purple)}
 .task.done span{text-decoration:line-through;color:var(--muted)}
-.delete{margin-left:auto;background:none;border:0;color:#888;cursor:pointer;font-size:17px}
+.delete{margin-left:auto;background:none;border:0;color:#888;font-size:18px}
 .progress{height:7px;background:#292635;border-radius:20px;margin-top:14px;overflow:hidden}
-.progress div{height:100%;background:var(--purple);border-radius:20px;width:0%;transition:.3s}
+.progress div{height:100%;background:var(--purple);border-radius:20px;transition:.3s}
 .habit{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--border);font-size:12px}
-.habit button{border:1px solid var(--border);background:#191923;color:#aaa;padding:6px 10px;border-radius:6px;cursor:pointer}
+.habit button{border:1px solid var(--border);background:var(--panel2);color:#aaa;padding:6px 10px;border-radius:6px}
 .habit button.done{background:#332454;color:#c5aaff}
-.section{display:none}.section.active{display:block}
+.section{display:none}
+.section.active{display:block}
 .subtitle{font-size:12px;color:var(--muted);margin-top:8px}
 .empty{color:var(--muted);font-size:12px;padding:15px 0}
 .money{font-size:24px;font-weight:700;margin:12px 0}
+.note-area{width:100%;min-height:200px;resize:vertical;background:var(--panel2);border:1px solid var(--border);border-radius:9px;padding:15px;color:white;outline:none}
 .simple-list{display:flex;flex-direction:column;gap:12px}
 .simple-list input{width:100%;flex:auto}
-.note-area{width:100%;min-height:160px;resize:vertical;background:#191923;border:1px solid var(--border);border-radius:9px;padding:15px;color:white;outline:none}
+.status{font-size:10px;color:var(--muted);margin-top:12px}
 @media(max-width:850px){
-.sidebar{width:67px;padding:22px 8px}.logo{font-size:17px;text-align:center}.tagline,.nav-label,.nav button span,.sidebar-bottom{display:none}
-.nav{margin-top:35px}.nav button{justify-content:center;font-size:17px;padding:13px 4px}
+.sidebar{width:67px;padding:22px 8px}
+.sidebar .logo{font-size:17px;text-align:center}
+.tagline,.nav-label,.nav button span,.sidebar-bottom{display:none}
+.nav{margin-top:35px}
+.nav button{justify-content:center;font-size:17px;padding:13px 4px}
 .main{margin-left:67px;width:calc(100% - 67px);padding:25px 15px}
-.grid{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}
+.grid{grid-template-columns:repeat(2,1fr)}
+.content-grid{grid-template-columns:1fr}
 }
-@media(max-width:430px){.main{padding:20px 11px}h1{font-size:22px}.welcome{padding:20px}.number{font-size:21px}}
+@media(max-width:430px){
+.main{padding:20px 11px}
+h1{font-size:22px}
+.welcome{padding:20px}
+.number{font-size:21px}
+.profile{font-size:9px;padding:8px}
+}
 </style>
 </head>
+
 <body>
-<div class="app">
+
+<!-- LOGIN / SIGNUP -->
+<div id="authScreen">
+ <div class="auth-card">
+  <div class="logo">DAY<span>ZERO</span></div>
+  <p class="auth-sub">YOUR LIFE. YOUR SYSTEM. YOUR CONTROL.</p>
+
+  <div class="auth-tabs">
+   <button id="loginTab" class="active" onclick="showAuth('login')">Login</button>
+   <button id="signupTab" onclick="showAuth('signup')">Create account</button>
+  </div>
+
+  <input id="authName" class="hidden" placeholder="Your full name" maxlength="50">
+  <input id="authEmail" type="email" placeholder="Email address" autocomplete="email">
+  <input id="authPassword" type="password" placeholder="Password (minimum 6 characters)" autocomplete="current-password">
+
+  <button class="primary" id="authSubmit" onclick="handleAuth()">Login to DayZero</button>
+  <p id="authMessage" class="auth-message"></p>
+ </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="app hidden" id="mainApp">
+
 <aside class="sidebar">
  <div class="logo">DAY<span>ZERO</span></div>
  <div class="tagline">YOUR LIFE. YOUR SYSTEM.</div>
+
  <div class="nav-label">WORKSPACE</div>
  <nav class="nav">
   <button class="active" data-page="dashboard">⌂ <span>Dashboard</span></button>
@@ -75,37 +184,56 @@ input:focus{border-color:var(--purple)}
   <button data-page="notes">▧ <span>Notes</span></button>
   <button data-page="goals">◎ <span>Goals</span></button>
  </nav>
+
  <div class="nav-label">PERSONAL</div>
  <nav class="nav">
   <button data-page="settings">⚙ <span>Settings</span></button>
  </nav>
- <div class="sidebar-bottom">DAYZERO v1.0<br><br>Designed for your everyday.</div>
+
+ <div class="sidebar-bottom">
+  DAYZERO V2.0<br><br>
+  Your everyday, organized.
+ </div>
 </aside>
 
 <main class="main">
+
 <header class="topbar">
- <div><h1 id="pageTitle">Dashboard</h1><div class="date" id="today"></div></div>
- <div class="profile">MY WORKSPACE</div>
+ <div>
+  <h1 id="pageTitle">Dashboard</h1>
+  <div class="date" id="today"></div>
+ </div>
+ <div class="profile">
+  <span id="profileName">MY WORKSPACE</span>
+  <button class="logout" onclick="logout()">Logout</button>
+ </div>
 </header>
 
+<!-- DASHBOARD -->
 <section class="section active" id="dashboard">
  <div class="welcome">
-  <h2>Your day. Your rules.</h2>
+  <h2 id="welcomeTitle">Your day. Your rules.</h2>
   <p>Small steps today. A better tomorrow.</p>
  </div>
+
  <div class="grid">
   <div class="card"><small>TOTAL TASKS</small><div class="number" id="total">0</div><small>All your tasks</small></div>
   <div class="card"><small>COMPLETED</small><div class="number accent" id="completed">0</div><small>Tasks finished</small></div>
   <div class="card"><small>REMAINING</small><div class="number" id="remaining">0</div><small>Tasks to complete</small></div>
   <div class="card"><small>DAILY PROGRESS</small><div class="number accent" id="percentage">0%</div><small>Completion rate</small></div>
  </div>
+
  <div class="content-grid">
   <div class="card">
    <h2>Today's Tasks</h2>
-   <div class="task-input"><input id="taskInput" placeholder="Add a new task..."><button class="add" onclick="addTask()">Add +</button></div>
+   <div class="task-input">
+    <input class="field" id="taskInput" placeholder="Add a new task...">
+    <button class="add" onclick="addTask('taskInput')">Add +</button>
+   </div>
    <div id="taskList"></div>
    <div class="progress"><div id="progressBar"></div></div>
   </div>
+
   <div class="card">
    <h2>Daily Habits</h2>
    <div id="habitList"></div>
@@ -113,151 +241,466 @@ input:focus{border-color:var(--purple)}
  </div>
 </section>
 
+<!-- TASKS -->
 <section class="section" id="tasks">
- <div class="card"><h2>Task Manager</h2>
- <div class="task-input"><input id="taskInput2" placeholder="What needs to be done?"><button class="add" onclick="addTask2()">Add +</button></div>
- <div id="taskList2"></div></div>
+ <div class="card">
+  <h2>Task Manager</h2>
+  <div class="task-input">
+   <input class="field" id="taskInput2" placeholder="What needs to be done?">
+   <button class="add" onclick="addTask('taskInput2')">Add +</button>
+  </div>
+  <div id="taskList2"></div>
+ </div>
 </section>
 
+<!-- HABITS -->
 <section class="section" id="habits">
- <div class="card"><h2>Build Better Habits</h2><p class="subtitle">Track the small things that matter.</p><br>
- <div id="habitList2"></div></div>
+ <div class="card">
+  <h2>Build Better Habits</h2>
+  <p class="subtitle">Track the small things that matter.</p><br>
+  <div id="habitList2"></div>
+ </div>
 </section>
 
+<!-- FINANCE -->
 <section class="section" id="finance">
  <div class="grid">
   <div class="card"><small>TOTAL INCOME</small><div class="money accent" id="income">₹0</div></div>
   <div class="card"><small>TOTAL EXPENSE</small><div class="money" id="expense">₹0</div></div>
   <div class="card"><small>BALANCE</small><div class="money" id="balance">₹0</div></div>
  </div>
- <div class="card"><h2>Add Transaction</h2>
- <div class="simple-list">
- <input id="amount" type="number" placeholder="Amount in ₹">
- <select id="type" style="padding:12px;background:#191923;color:white;border:1px solid var(--border);border-radius:8px"><option value="income">Income</option><option value="expense">Expense</option></select>
- <input id="description" placeholder="Description">
- <button class="add" style="padding:12px" onclick="addTransaction()">Save Transaction</button>
- </div><br><div id="transactions"></div></div>
-</section>
 
-<section class="section" id="notes">
- <div class="card"><h2>Personal Notes</h2><p class="subtitle">Your thoughts, saved in one place.</p><br>
- <textarea id="notesArea" class="note-area" placeholder="Write something..."></textarea>
- <p class="subtitle" id="noteStatus">Your notes are saved automatically on this device.</p></div>
-</section>
-
-<section class="section" id="goals">
- <div class="card"><h2>Your Goals</h2>
- <div class="task-input"><input id="goalInput" placeholder="Write a goal..."><button class="add" onclick="addGoal()">Add +</button></div>
- <div id="goalList"></div></div>
-</section>
-
-<section class="section" id="settings">
- <div class="card"><h2>Settings</h2><p class="subtitle">Your DayZero workspace.</p><br>
- <p style="font-size:13px;line-height:2">Version: 1.0<br>Theme: Dark Purple<br>Storage: Browser Local Storage<br>Account: Local Workspace</p>
- <br><button class="add" style="padding:12px" onclick="resetApp()">Reset all app data</button>
+ <div class="card">
+  <h2>Add Transaction</h2>
+  <div class="simple-list">
+   <input class="field" id="amount" type="number" min="0.01" placeholder="Amount in ₹">
+   <select class="field" id="type">
+    <option value="income">Income</option>
+    <option value="expense">Expense</option>
+   </select>
+   <input class="field" id="description" placeholder="Description">
+   <button class="primary" onclick="addTransaction()">Save Transaction</button>
+  </div>
+  <br><div id="transactions"></div>
  </div>
 </section>
+
+<!-- NOTES -->
+<section class="section" id="notes">
+ <div class="card">
+  <h2>Personal Notes</h2>
+  <p class="subtitle">Your thoughts, saved in one place.</p><br>
+  <textarea id="notesArea" class="note-area" placeholder="Write something..."></textarea>
+  <p class="status" id="noteStatus">Cloud sync enabled.</p>
+ </div>
+</section>
+
+<!-- GOALS -->
+<section class="section" id="goals">
+ <div class="card">
+  <h2>Your Goals</h2>
+  <div class="task-input">
+   <input class="field" id="goalInput" placeholder="Write a goal...">
+   <button class="add" onclick="addGoal()">Add +</button>
+  </div>
+  <div id="goalList"></div>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="section" id="settings">
+ <div class="card">
+  <h2>Settings</h2>
+  <p class="subtitle">Your DayZero workspace.</p><br>
+  <p style="font-size:13px;line-height:2">
+   Version: 2.0<br>
+   Theme: Dark Purple<br>
+   Database: Firebase Firestore<br>
+   Account: <span id="settingsEmail"></span>
+  </p>
+  <p class="status" id="syncStatus">Connecting...</p>
+ </div>
+</section>
+
 </main>
 </div>
 
-<script>
-const get=(key,def)=>JSON.parse(localStorage.getItem(key)||JSON.stringify(def));
-const save=(key,val)=>localStorage.setItem(key,JSON.stringify(val));
+<!-- FIREBASE -->
+<script type="module">
 
-let tasks=get('dz_tasks',[]);
-let habits=get('dz_habits',[{name:'Drink enough water',done:false},{name:'Read something',done:false},{name:'Exercise',done:false},{name:'Plan tomorrow',done:false}]);
-let transactions=get('dz_transactions',[]);
-let goals=get('dz_goals',[]);
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
-const today=new Date();
-document.getElementById('today').textContent=today.toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut,
+ updateProfile
+}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-function renderTasks(){
- const html=tasks.map((t,i)=>`<div class="task ${t.done?'done':''}">
- <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})">
- <span>${escapeHTML(t.name)}</span>
- <button class="delete" onclick="deleteTask(${i})">×</button></div>`).join('')||'<div class="empty">No tasks yet. Add your first task.</div>';
- document.getElementById('taskList').innerHTML=html;
- document.getElementById('taskList2').innerHTML=html;
- let done=tasks.filter(t=>t.done).length;
- let pct=tasks.length?Math.round(done/tasks.length*100):0;
- document.getElementById('total').textContent=tasks.length;
- document.getElementById('completed').textContent=done;
- document.getElementById('remaining').textContent=tasks.length-done;
- document.getElementById('percentage').textContent=pct+'%';
- document.getElementById('progressBar').style.width=pct+'%';
- save('dz_tasks',tasks);
+import {
+ getFirestore,
+ doc,
+ getDoc,
+ setDoc
 }
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function addTaskFrom(id){
- let input=document.getElementById(id),name=input.value.trim();
- if(!name)return;
- tasks.push({name,done:false});input.value='';renderTasks();
-}
-function addTask(){addTaskFrom('taskInput')}
-function addTask2(){addTaskFrom('taskInput2')}
-function toggleTask(i){tasks[i].done=!tasks[i].done;renderTasks()}
-function deleteTask(i){tasks.splice(i,1);renderTasks()}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-function renderHabits(){
- let html=habits.map((h,i)=>`<div class="habit"><span>${escapeHTML(h.name)}</span><button class="${h.done?'done':''}" onclick="toggleHabit(${i})">${h.done?'Done ✓':'Mark done'}</button></div>`).join('');
- document.getElementById('habitList').innerHTML=html;
- document.getElementById('habitList2').innerHTML=html;
- save('dz_habits',habits);
-}
-function toggleHabit(i){habits[i].done=!habits[i].done;renderHabits()}
+const firebaseConfig = {
+ apiKey: "AIzaSyB6hfb7SrD8U4n2oiVnmkY5zVyQh-QVIcA",
+ authDomain: "dayzero-app.firebaseapp.com",
+ projectId: "dayzero-app",
+ storageBucket: "dayzero-app.firebasestorage.app",
+ messagingSenderId: "265424163853",
+ appId: "1:265424163853:web:36bf6ae4a7be65987db144",
+ measurementId: "G-0EKWBNGKCH"
+};
 
-function addTransaction(){
- let amount=Number(document.getElementById('amount').value);
- let description=document.getElementById('description').value.trim();
- if(!amount||amount<=0||!description)return alert('Enter a valid amount and description.');
- transactions.push({amount,description,type:document.getElementById('type').value});
- document.getElementById('amount').value='';
- document.getElementById('description').value='';
- renderFinance();
-}
-function renderFinance(){
- let income=transactions.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
- let expense=transactions.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
- document.getElementById('income').textContent='₹'+income.toLocaleString('en-IN');
- document.getElementById('expense').textContent='₹'+expense.toLocaleString('en-IN');
- document.getElementById('balance').textContent='₹'+(income-expense).toLocaleString('en-IN');
- document.getElementById('transactions').innerHTML=transactions.map((t,i)=>`<div class="task"><span>${escapeHTML(t.description)}</span><span style="margin-left:auto">${t.type==='income'?'+':'-'}₹${t.amount}</span><button class="delete" onclick="transactions.splice(${i},1);renderFinance()">×</button></div>`).join('')||'<div class="empty">No transactions yet.</div>';
- save('dz_transactions',transactions);
-}
-function addGoal(){
- let input=document.getElementById('goalInput'),name=input.value.trim();
- if(!name)return;
- goals.push({name,done:false});input.value='';renderGoals();
-}
-function renderGoals(){
- document.getElementById('goalList').innerHTML=goals.map((g,i)=>`<div class="task ${g.done?'done':''}"><input type="checkbox" ${g.done?'checked':''} onchange="goals[${i}].done=!goals[${i}].done;renderGoals()"><span>${escapeHTML(g.name)}</span><button class="delete" onclick="goals.splice(${i},1);renderGoals()">×</button></div>`).join('')||'<div class="empty">No goals added yet.</div>';
- save('dz_goals',goals);
-}
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-document.getElementById('notesArea').value=localStorage.getItem('dz_notes')||'';
-document.getElementById('notesArea').addEventListener('input',e=>{
- localStorage.setItem('dz_notes',e.target.value);
- document.getElementById('noteStatus').textContent='Saved automatically ✓';
+let currentUser = null;
+let loaded = false;
+let saveTimer = null;
+
+const defaults = () => ({
+ tasks:[],
+ habits:[
+  {name:"Drink enough water",done:false},
+  {name:"Read something",done:false},
+  {name:"Exercise",done:false},
+  {name:"Plan tomorrow",done:false}
+ ],
+ transactions:[],
+ goals:[],
+ notes:""
 });
 
-document.querySelectorAll('.nav button').forEach(btn=>{
- btn.addEventListener('click',()=>{
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-  document.getElementById(btn.dataset.page).classList.add('active');
-  document.getElementById('pageTitle').textContent=btn.querySelector('span').textContent;
+let data = defaults();
+
+const $ = id => document.getElementById(id);
+
+function message(text,type="error"){
+ $("authMessage").textContent=text;
+ $("authMessage").className="auth-message "+type;
+}
+
+window.showAuth = function(mode){
+ $("authName").classList.toggle("hidden",mode!=="signup");
+ $("loginTab").classList.toggle("active",mode==="login");
+ $("signupTab").classList.toggle("active",mode==="signup");
+ $("authSubmit").textContent=mode==="login"?"Login to DayZero":"Create account";
+ $("authMessage").textContent="";
+ $("authPassword").autocomplete=mode==="login"?"current-password":"new-password";
+ $("authScreen").dataset.mode=mode;
+};
+
+window.handleAuth = async function(){
+ const mode=$("authScreen").dataset.mode||"login";
+ const email=$("authEmail").value.trim();
+ const password=$("authPassword").value;
+ const name=$("authName").value.trim();
+
+ if(!email||!password){
+  message("Please enter your email and password.");
+  return;
+ }
+ if(password.length<6){
+  message("Password must be at least 6 characters.");
+  return;
+ }
+ if(mode==="signup"&&!name){
+  message("Please enter your name.");
+  return;
+ }
+
+ $("authSubmit").disabled=true;
+ $("authSubmit").textContent="Please wait...";
+
+ try{
+  if(mode==="signup"){
+   const result=await createUserWithEmailAndPassword(auth,email,password);
+   await updateProfile(result.user,{displayName:name});
+  }else{
+   await signInWithEmailAndPassword(auth,email,password);
+  }
+ }catch(error){
+  const errors={
+   "auth/email-already-in-use":"This email already has an account.",
+   "auth/invalid-email":"Invalid email address.",
+   "auth/weak-password":"Please choose a stronger password.",
+   "auth/invalid-credential":"Incorrect email or password.",
+   "auth/network-request-failed":"Network error. Check your connection.",
+   "auth/too-many-requests":"Too many attempts. Try again later."
+  };
+  message(errors[error.code]||error.message);
+ }finally{
+  $("authSubmit").disabled=false;
+  $("authSubmit").textContent=mode==="login"?"Login to DayZero":"Create account";
+ }
+};
+
+window.logout=async function(){
+ if(!confirm("Are you sure you want to logout?"))return;
+ try{await signOut(auth)}
+ catch(e){alert("Logout failed: "+e.message)}
+};
+
+function showApp(user){
+ $("authScreen").classList.add("hidden");
+ $("mainApp").classList.remove("hidden");
+ $("profileName").textContent=user.displayName||user.email;
+ $("settingsEmail").textContent=user.email;
+ $("welcomeTitle").textContent="Welcome, "+(user.displayName||"there")+".";
+}
+
+async function loadCloudData(user){
+ loaded=false;
+ $("syncStatus").textContent="Loading your cloud data...";
+
+ try{
+  const ref=doc(db,"users",user.uid);
+  const snapshot=await getDoc(ref);
+
+  if(snapshot.exists()){
+   const saved=snapshot.data();
+   data={
+    ...defaults(),
+    ...saved
+   };
+  }else{
+   data=defaults();
+   await setDoc(ref,data);
+  }
+
+  loaded=true;
+  renderAll();
+  $("syncStatus").textContent="Cloud sync connected ✓";
+ }catch(error){
+  loaded=true;
+  $("syncStatus").textContent="Cloud error: "+error.message;
+  alert("Could not load your cloud data. Check Firestore rules and internet connection.");
+ }
+}
+
+function scheduleSave(){
+ if(!loaded||!currentUser)return;
+
+ $("syncStatus").textContent="Saving changes...";
+
+ clearTimeout(saveTimer);
+ saveTimer=setTimeout(async()=>{
+  try{
+   await setDoc(doc(db,"users",currentUser.uid),data);
+   $("syncStatus").textContent="All changes saved to cloud ✓";
+  }catch(error){
+   $("syncStatus").textContent="Sync failed: "+error.message;
+  }
+ },800);
+}
+
+function renderTasks(){
+ const html=data.tasks.map((t,i)=>`
+ <div class="task ${t.done?'done':''}">
+ <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})">
+ <span>${escapeHTML(t.name)}</span>
+ <button class="delete" onclick="deleteTask(${i})">×</button>
+ </div>`).join("")||'<div class="empty">No tasks yet. Add your first task.</div>';
+
+ $("taskList").innerHTML=html;
+ $("taskList2").innerHTML=html;
+
+ const completed=data.tasks.filter(t=>t.done).length;
+ const percent=data.tasks.length?Math.round(completed/data.tasks.length*100):0;
+
+ $("total").textContent=data.tasks.length;
+ $("completed").textContent=completed;
+ $("remaining").textContent=data.tasks.length-completed;
+ $("percentage").textContent=percent+"%";
+ $("progressBar").style.width=percent+"%";
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+window.addTask=function(id){
+ const input=$(id);
+ const name=input.value.trim();
+ if(!name)return;
+ data.tasks.push({name,done:false});
+ input.value="";
+ renderTasks();
+ scheduleSave();
+};
+
+window.toggleTask=function(i){
+ data.tasks[i].done=!data.tasks[i].done;
+ renderTasks();
+ scheduleSave();
+};
+
+window.deleteTask=function(i){
+ data.tasks.splice(i,1);
+ renderTasks();
+ scheduleSave();
+};
+
+function renderHabits(){
+ const html=data.habits.map((h,i)=>`
+ <div class="habit">
+ <span>${escapeHTML(h.name)}</span>
+ <button class="${h.done?'done':''}" onclick="toggleHabit(${i})">
+ ${h.done?"Done ✓":"Mark done"}
+ </button>
+ </div>`).join("");
+
+ $("habitList").innerHTML=html;
+ $("habitList2").innerHTML=html;
+}
+
+window.toggleHabit=function(i){
+ data.habits[i].done=!data.habits[i].done;
+ renderHabits();
+ scheduleSave();
+};
+
+window.addTransaction=function(){
+ const amount=Number($("amount").value);
+ const description=$("description").value.trim();
+
+ if(!Number.isFinite(amount)||amount<=0||!description){
+  alert("Enter a valid amount and description.");
+  return;
+ }
+
+ data.transactions.push({
+  amount,
+  description,
+  type:$("type").value
+ });
+
+ $("amount").value="";
+ $("description").value="";
+ renderFinance();
+ scheduleSave();
+};
+
+function renderFinance(){
+ const income=data.transactions
+ .filter(t=>t.type==="income")
+ .reduce((s,t)=>s+t.amount,0);
+
+ const expense=data.transactions
+ .filter(t=>t.type==="expense")
+ .reduce((s,t)=>s+t.amount,0);
+
+ const money=n=>"₹"+n.toLocaleString("en-IN");
+
+ $("income").textContent=money(income);
+ $("expense").textContent=money(expense);
+ $("balance").textContent=money(income-expense);
+
+ $("transactions").innerHTML=data.transactions.map((t,i)=>`
+ <div class="task">
+ <span>${escapeHTML(t.description)}</span>
+ <span style="margin-left:auto">${t.type==="income"?"+":"-"}${money(t.amount)}</span>
+ <button class="delete" onclick="deleteTransaction(${i})">×</button>
+ </div>`).join("")||'<div class="empty">No transactions yet.</div>';
+}
+
+window.deleteTransaction=function(i){
+ data.transactions.splice(i,1);
+ renderFinance();
+ scheduleSave();
+};
+
+$("notesArea").addEventListener("input",()=>{
+ data.notes=$("notesArea").value;
+ $("noteStatus").textContent="Saving to cloud...";
+ scheduleSave();
+});
+
+window.addGoal=function(){
+ const input=$("goalInput");
+ const name=input.value.trim();
+ if(!name)return;
+
+ data.goals.push({name,done:false});
+ input.value="";
+ renderGoals();
+ scheduleSave();
+};
+
+function renderGoals(){
+ $("goalList").innerHTML=data.goals.map((g,i)=>`
+ <div class="task ${g.done?'done':''}">
+ <input type="checkbox" ${g.done?"checked":""} onchange="toggleGoal(${i})">
+ <span>${escapeHTML(g.name)}</span>
+ <button class="delete" onclick="deleteGoal(${i})">×</button>
+ </div>`).join("")||'<div class="empty">No goals added yet.</div>';
+}
+
+window.toggleGoal=function(i){
+ data.goals[i].done=!data.goals[i].done;
+ renderGoals();
+ scheduleSave();
+};
+
+window.deleteGoal=function(i){
+ data.goals.splice(i,1);
+ renderGoals();
+ scheduleSave();
+};
+
+function renderAll(){
+ renderTasks();
+ renderHabits();
+ renderFinance();
+ renderGoals();
+ $("notesArea").value=data.notes||"";
+}
+
+document.querySelectorAll(".nav button").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  $(btn.dataset.page).classList.add("active");
+
+  $("pageTitle").textContent=btn.querySelector("span").textContent;
  });
 });
 
-function resetApp(){
- if(confirm('Delete all DayZero data on this device?')){
-  ['dz_tasks','dz_habits','dz_transactions','dz_goals','dz_notes'].forEach(k=>localStorage.removeItem(k));
-  location.reload();
+$("today").textContent=new Date().toLocaleDateString("en-US",{
+ weekday:"long",day:"numeric",month:"long",year:"numeric"
+});
+
+showAuth("login");
+
+onAuthStateChanged(auth,async user=>{
+ if(user){
+  currentUser=user;
+  showApp(user);
+  await loadCloudData(user);
+ }else{
+  currentUser=null;
+  loaded=false;
+  clearTimeout(saveTimer);
+  $("mainApp").classList.add("hidden");
+  $("authScreen").classList.remove("hidden");
+  showAuth("login");
  }
-}
-renderTasks();renderHabits();renderFinance();renderGoals();
+});
+
 </script>
 </body>
 </html>
